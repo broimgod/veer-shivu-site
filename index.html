@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Veer ❤️ Shivu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#070b17;
+color:white;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+padding:30px 20px;
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.intro{
+background:linear-gradient(to bottom,#070b17,#0d1326);
+text-align:center;
+}
+
+.intro h1{
+font-size:18vw;
+font-family:'Great Vibes',cursive;
+color:#fff;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,0.5);
+animation:fadeUp 2s ease;
+}
+
+.intro p{
+font-size:1.2rem;
+opacity:0.8;
+margin:8px 0;
+animation:fadeUp 3s ease;
+}
+
+.start-btn{
+margin-top:40px;
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 0 20px rgba(212,194,255,0.4);
+transition:0.3s;
+}
+
+.start-btn:hover{
+transform:scale(1.05);
+}
+
+.timer-box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+width:100%;
+max-width:350px;
+box-shadow:0 0 30px rgba(212,194,255,0.2);
+text-align:center;
+}
+
+.timer-box h2{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+margin-bottom:20px;
+color:#ffd6f6;
+}
+
+.timer{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.time-card{
+background:rgba(255,255,255,0.05);
+padding:15px;
+border-radius:20px;
+}
+
+.time-card span{
+display:block;
+font-size:2rem;
+font-weight:bold;
+}
+
+.time-card small{
+opacity:0.7;
+}
+
+.quote{
+margin-top:25px;
+font-size:1rem;
+opacity:0.8;
+text-align:center;
+}
+
+.collage-title,
+.video-title,
+.letter-title{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+margin-bottom:30px;
+text-align:center;
+}
+
+.collage{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+width:100%;
+max-width:400px;
+}
+
+.collage img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.15);
+transition:0.4s;
+}
+
+.collage img:hover{
+transform:scale(1.03);
+}
+
+.big{
+grid-column:span 2;
+height:220px !important;
+}
+
+.caption{
+margin-top:10px;
+font-size:0.9rem;
+opacity:0.7;
+text-align:center;
+}
+
+.video-box{
+width:100%;
+max-width:350px;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(255,214,246,0.25);
+}
+
+video{
+width:100%;
+display:block;
+}
+
+.message-section{
+padding:60px 20px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.message-box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:35px 25px;
+border-radius:30px;
+max-width:400px;
+box-shadow:0 0 30px rgba(212,194,255,0.15);
+animation:fadeUp 2s ease;
+}
+
+.message-title{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+text-align:center;
+margin-bottom:25px;
+color:#ffd6f6;
+}
+
+.message-text{
+font-family:'Cormorant Garamond',serif;
+font-size:1.2rem;
+line-height:2;
+text-align:left;
+white-space:pre-line;
+opacity:0.92;
+}
+
+.envelopes{
+display:flex;
+flex-direction:column;
+gap:20px;
+width:100%;
+max-width:400px;
+}
+
+.envelope{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:20px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 15px rgba(255,255,255,0.08);
+}
+
+.envelope:hover{
+transform:translateY(-3px);
+}
+
+.envelope h3{
+font-size:1rem;
+}
+
+.letter{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.8s ease;
+margin-top:15px;
+font-family:'Cormorant Garamond',serif;
+font-size:1.1rem;
+line-height:1.7;
+opacity:0.9;
+}
+
+.envelope.active .letter{
+max-height:300px;
+}
+
+.final{
+text-align:center;
+}
+
+.final h1{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.final p{
+margin:10px 0;
+opacity:0.8;
+font-size:1.1rem;
+}
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+width:50px;
+height:50px;
+border-radius:50%;
+border:none;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+color:white;
+font-size:20px;
+cursor:pointer;
+z-index:999;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.moon{
+position:absolute;
+top:10%;
+right:-80px;
+width:250px;
+height:250px;
+border-radius:50%;
+background:radial-gradient(circle,#fff4c2,#d4c2ff);
+opacity:0.15;
+filter:blur(10px);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="music" loop>
+<source src="moonlight.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">♫</button>
+
+<section class="intro">
+
+<div class="moon"></div>
+
+<p>730 days.</p>
+<p>Countless memories.</p>
+<p>One soul.</p>
+
+<h1>For Shivu ❤️</h1>
+
+<button class="start-btn" onclick="startExperience()">
+Tap To Begin
+</button>
+
+</section>
+
+<section>
+
+<div class="timer-box">
+
+<h2>Us</h2>
+
+<div class="timer">
+
+<div class="time-card">
+<span id="years">0</span>
+<small>Years</small>
+</div>
+
+<div class="time-card">
+<span id="months">0</span>
+<small>Months</small>
+</div>
+
+<div class="time-card">
+<span id="days">0</span>
+<small>Days</small>
+</div>
+
+<div class="time-card">
+<span id="hours">0</span>
+<small>Hours</small>
+</div>
+
+</div>
+
+<p class="quote">
+Every second with you became my favorite place to exist.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="collage-title">Our Little Universe</h1>
+
+<div class="collage">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+<img class="big" src="photo3.jpg">
+
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+
+</div>
+
+<p class="caption">
+proof that heaven exists
+</p>
+
+</section>
+
+<section>
+
+<h1 class="video-title">Forever Moments</h1>
+
+<div class="video-box">
+
+<video controls>
+<source src="memory.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<p class="caption">
+Some moments deserved forever.
+</p>
+
+</section>
+
+<section class="message-section">
+
+<div class="message-box">
+
+<h1 class="message-title">
+To My Shivu ❤️
+</h1>
+
+<p class="message-text">
+
+Hey baby, my cutie, the only woman I adore and love
+Kaisi ho yaaar, do Saal hogye na🥹✨. It still feels unreal na
+Like wdym we were 18 and 16 when we started talking. 
+You were in high school and I was in my drop year. 
+We both had no idea that a simple hello and simple discord would turn into smtg so beautiful🥹❤️. 
+We were just kids when we fell in love and look at us now two functioning adults trying to figure out their life dealing with failure and somehow still are together. 
+Remember the day I said I promise I'll come to meet you and you almost didn't believe me because you also thought it wouldn't be possible😭. 
+On 13th April 2026 we finally met and ohh boy what a great feeling it was seeing you for the first time in 3D. That was the best moment of my life🥹❤️. Just when I was leaving my heart felt heavy as I thought now I won't be able to meet you for another year but destiny had other plans and we met again on 8th May 2026.
+We had so much fun clicked so many cutu cutu photos🧿🌕
+Although my stupidity and desperateness ruined it a little but still it was so beautiful. 
+Seeing you irl, holding your tiny hands🥹💕 sitting with you roaming around with you just felt so so so unreal and amazing, omg I would gladly give my life for a day like this 
+I love you so much dude 
+You're literally the best. 
+May we always stay together you're my strength 🥹🧿🌕 
+Forever yours babe 
+Yours truly 
+Veer.
+
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="letter-title">Open When...</h1>
+
+<div class="envelopes">
+
+<div class="envelope">
+<h3>Open when you miss me</h3>
+<div class="letter">
+Even if distance gets loud sometimes,
+remember this:
+you are still my safest place.
+Always.
+</div>
+</div>
+
+<div class="envelope">
+<h3>Open when you feel sad</h3>
+<div class="letter">
+You do not have to carry every storm alone.
+I am always standing beside you,
+even on your hardest days.
+</div>
+</div>
+
+<div class="envelope">
+<h3>Open when we fight</h3>
+<div class="letter">
+No argument could ever become bigger
+than what we built together.
+Us always matters more.
+</div>
+</div>
+
+<div class="envelope">
+<h3>Open when you overthink</h3>
+<div class="letter">
+Your mind creates storms
+that your heart never deserved.
+Breathe.
+I am not leaving.
+</div>
+</div>
+
+<div class="envelope">
+<h3>Open when you need love</h3>
+<div class="letter">
+If I could,
+I would pause the entire universe
+just to hold you a little longer.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="final">
+
+<h1>Veer ❤️ Shivu</h1>
+
+<p>In every universe...</p>
+<p>I would still find you.</p>
+
+<br>
+
+<p>15 May 2024 - Forever</p>
+
+</section>
+
+<script>
+
+function startExperience(){
+document.getElementById("music").play();
+window.scrollTo({
+top:window.innerHeight,
+behavior:"smooth"
+});
+}
+
+function toggleMusic(){
+const music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+const envelopes=document.querySelectorAll(".envelope");
+
+envelopes.forEach(item=>{
+item.addEventListener("click",()=>{
+item.classList.toggle("active");
+});
+});
+
+function updateTimer(){
+
+const startDate=new Date("May 15, 2024 00:00:00");
+const now=new Date();
+
+let diff=now-startDate;
+
+const years=Math.floor(diff/(1000*60*60*24*365));
+const months=Math.floor(diff/(1000*60*60*24*30));
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor(diff/(1000*60*60));
+
+document.getElementById("years").innerText=years;
+document.getElementById("months").innerText=months;
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<150;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*2,
+speed:Math.random()*0.5
+});
+
+}
+
+function drawStars(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(star=>{
+
+ctx.beginPath();
+ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+ctx.fill();
+
+star.y+=star.speed;
+
+if(star.y>canvas.height){
+star.y=0;
+star.x=Math.random()*canvas.width;
+}
+
+});
+
+requestAnimationFrame(drawStars);
+
+}
+
+drawStars();
+
+</script>
+
+</body>
+</html>
